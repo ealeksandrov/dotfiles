@@ -32,6 +32,7 @@ cask 'quicklook-video'
 
 # macOS Applications
 cask 'aerial'
+cask 'alfred'
 cask 'basictex'
 cask 'finicky'
 cask 'firefox'
