@@ -8,7 +8,7 @@ ln -sF $(pwd)/configs/gitattributes ~/.gitattributes
 ln -sF $(pwd)/configs/gitconfig ~/.gitconfig
 ln -sF $(pwd)/configs/gitignore-global ~/.gitignore-global
 
-ln -sF $(pwd)/configs/finicky.js ~/.finicky.js
+ln -sF ~/Library/Mobile\ Documents/com~apple~CloudDocs/Dev/Configs/finicky.js ~/.finicky.js
 ln -sF $(pwd)/configs/gemrc ~/.gemrc
 ln -sF $(pwd)/configs/lldbinit ~/.lldbinit
 
