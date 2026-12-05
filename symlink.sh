@@ -13,11 +13,9 @@ ln -sF ~/Library/Mobile\ Documents/com~apple~CloudDocs/Dev/Configs/zshrc.local ~
 ln -sF $(pwd)/configs/gemrc ~/.gemrc
 ln -sF $(pwd)/configs/lldbinit ~/.lldbinit
 
-mkdir ~/.vim
+mkdir -p ~/.vim
 ln -sF $(pwd)/configs/vimrc ~/.vim/vimrc
 
 touch ~/.hushlogin
-
-exec zsh
 
 echo "✓ symlink done"

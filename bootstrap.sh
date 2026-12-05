@@ -20,14 +20,11 @@ brew bundle
 xattr -cr ~/Library/QuickLook/*.qlgenerator
 
 # set zsh as the user login shell
-brew install zsh
 BREWSHELL=$(brew --prefix)/bin/zsh
 CURRENTSHELL=$(dscl . -read /Users/$USER UserShell | awk '{print $2}')
 if [[ "$CURRENTSHELL" != "$BREWSHELL" ]]; then
   echo "setting newer Homebrew zsh as your shell"
-  sudo dscl . -change /Users/$USER UserShell $SHELL $BREWSHELL
+  sudo dscl . -change /Users/$USER UserShell "$CURRENTSHELL" "$BREWSHELL"
 fi
-
-exec zsh
 
 echo "✓ bootstrap done"
