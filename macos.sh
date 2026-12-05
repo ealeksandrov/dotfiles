@@ -16,10 +16,17 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 # General UI/UX                                                               #
 ###############################################################################
 
-sudo scutil --set ComputerName "EA-MacBook-pro"
-sudo scutil --set HostName "EA-MacBook-pro"
-sudo scutil --set LocalHostName "EA-MacBook-pro"
-sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "EA-MacBook-pro"
+# Computer name: first argument or prompt; empty keeps the current name
+name="${1:-}"
+[[ -n "$name" ]] || read -rp "Computer name (e.g. EA Mac Mini, empty to skip): " name
+if [[ -n "$name" ]]; then
+  host="${name// /-}"
+  [[ "$host" =~ ^[A-Za-z0-9-]+$ ]] || { echo "Invalid host name: $host (letters, digits, dashes)" >&2; exit 1; }
+  sudo scutil --set ComputerName "$name"
+  sudo scutil --set HostName "$host"
+  sudo scutil --set LocalHostName "$host"
+  sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "$host"
+fi
 
 # Set sidebar icon size to medium
 defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 2
