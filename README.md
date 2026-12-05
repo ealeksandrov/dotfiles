@@ -5,14 +5,25 @@ git clone https://github.com/ealeksandrov/dotfiles.git && cd dotfiles
 make setup
 ```
 
-### Manual install
+`make setup` runs, in order:
 
-* `make macos`
-* [Install Homebrew](http://brew.sh)
-  * For multi-user install add alias: `alias brew='sudo -Hu firstuser brew'`
-  * `brew bundle`
-  * `xattr -cr ~/Library/QuickLook/*.qlgenerator`
-* `make symlink`
+* `make macos` — `./macos.sh [computer-name]` applies macOS defaults; asks for the computer name when no argument is given (empty answer keeps the current one)
+* `make bootstrap` — installs Xcode Command Line Tools, Homebrew, everything in `brewfile`, and sets Homebrew zsh as the login shell
+* `make symlink` — links configs into `~`
+
+Open a new terminal afterwards; zsh plugins are cloned on first start.
+
+### Private configs
+
+Work-specific files live in iCloud Drive under `Dev/Configs/` and are symlinked by `symlink.sh`:
+
+* `finicky.js` → `~/.finicky.js`
+* `zshrc.local` → `~/.zshrc.local` (sourced at the end of `zshrc`)
+
+Wait for iCloud Drive to finish syncing them before `make symlink`.
+
+### Manual steps
+
 * `defaults write wang.jianing.app.OpenInTerminal-Lite LiteDefaultTerminal Ghostty`
 * Install Xcode
   * [Xcodes.app](https://github.com/RobotsAndPencils/XcodesApp)
