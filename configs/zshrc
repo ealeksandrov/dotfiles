@@ -20,6 +20,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+fpath=(~/.zsh/completions $fpath)
 autoload -Uz compinit
 compinit
 
@@ -54,6 +55,9 @@ alias tree="eza --tree --level=2"
 
 alias xcdd='rm -rf ~/Library/Developer/Xcode/DerivedData/*'
 alias simulator='open "$(xcode-select -p)/Applications/Simulator.app"'
+
+alias cly="claude --dangerously-skip-permissions"
+alias cdx="codex --dangerously-bypass-approvals-and-sandbox"
 
 function xc {
   local dir=${1:-.}
@@ -125,3 +129,9 @@ source <(fzf --zsh)
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+eval "$(omp completions zsh)"
+
+# private, machine/work-specific settings (iCloud Dev/Configs)
+[[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
