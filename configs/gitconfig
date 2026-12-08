@@ -178,6 +178,7 @@
   pushInsteadOf = "http://github.com/"
   pushInsteadOf = "gh:"
   pushInsteadOf = "gh://"
+	insteadOf = https://github.com/
 
 [url "https://gist.github.com/"]
   insteadOf = "gist:"
