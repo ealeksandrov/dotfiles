@@ -59,6 +59,9 @@ alias simulator='open "$(xcode-select -p)/Applications/Simulator.app"'
 alias cly="claude --dangerously-skip-permissions"
 alias cdx="codex --dangerously-bypass-approvals-and-sandbox"
 
+alias gdev='git fetch origin && git switch --detach origin/develop'
+alias lg=lazygit
+
 function xc {
   local dir=${1:-.}
   local tuist_manifests
