@@ -34,6 +34,9 @@ cask 'qlmarkdown'
 cask 'qlstephen'
 cask 'quicklook-video'
 
+# Fonts
+cask 'font-jetbrains-mono-nerd-font'
+
 # macOS Applications
 cask 'aerial'
 cask 'alfred'

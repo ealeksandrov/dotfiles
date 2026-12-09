@@ -16,6 +16,9 @@ ln -sF $(pwd)/configs/lldbinit ~/.lldbinit
 mkdir -p ~/.vim
 ln -sF $(pwd)/configs/vimrc ~/.vim/vimrc
 
+mkdir -p ~/.config/ghostty
+ln -sF $(pwd)/configs/ghostty ~/.config/ghostty/config.ghostty
+
 touch ~/.hushlogin
 
 echo "✓ symlink done"
